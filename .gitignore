@@ -1,0 +1,10 @@
+# Temporary and generated files
+*.log
+*.tmp
+/tmp/
+
+# Local editor and operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/

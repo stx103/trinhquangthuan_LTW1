@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa sản phẩm công nghệ</title>
+  <desc id="desc">Các hình khối xanh lam và xanh bạc hà trên nền sáng.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6eefb"/><stop offset="1" stop-color="#d6f2e9"/></linearGradient>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#365d9a"/><stop offset="1" stop-color="#172c50"/></linearGradient>
+  </defs>
+  <rect width="720" height="480" fill="url(#bg)"/>
+  <circle cx="580" cy="90" r="110" fill="#fff" opacity=".45"/>
+  <circle cx="120" cy="390" r="130" fill="#93d9c5" opacity=".35"/>
+  <rect x="224" y="95" width="272" height="205" rx="18" fill="url(#device)" transform="rotate(-5 360 197)"/>
+  <rect x="239" y="110" width="242" height="174" rx="9" fill="#a8dbdf" transform="rotate(-5 360 197)"/>
+  <path d="M185 324h350l54 42c8 7 3 20-8 20H140c-11 0-16-13-8-20z" fill="#263d60"/>
+  <path d="M266 342h188l16 17H250z" fill="#6f91bd"/>
+  <circle cx="360" cy="194" r="36" fill="#fff" opacity=".82"/>
+  <path d="M348 194h24m-12-12v24" stroke="#3266d5" stroke-width="9" stroke-linecap="round"/>
+</svg>
