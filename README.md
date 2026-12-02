@@ -45,3 +45,6 @@ Trang Lab 1 `test1.php` sử dụng tên Trinh Quang Thuan và MSSV 2124110106, 
 Lab 1 yêu cầu tự hoàn thành các bài tập PHP trên W3Schools, chụp màn hình trang xác nhận/điểm số có tên và MSSV rồi chèn vào `HoTenKhongDau_Lab1.docx`. Ảnh xác nhận cần được chụp sau khi bài tập đã hoàn thành trên tài khoản/trình duyệt của sinh viên.
 
 Phiếu Lab 1 và Lab 2 cũng hướng dẫn commit và push lên repository GitHub của sinh viên. Project này chưa được gắn với remote GitHub.
+# Lab 3
+
+Lab 3 (đến hết câu D) nằm trong [`Lab3/`](Lab3/README.md). Mở trang chính qua `http://localhost/TrinhQuangThuan_2124110106_LTW1/Lab3/` khi Apache của XAMPP đang chạy.
