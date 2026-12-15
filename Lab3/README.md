@@ -1,4 +1,4 @@
-# Lab 3 — PHP & MySQL (đến hết phần D)
+# Lab 3 — PHP & MySQL (hoàn thành các phần A–F)
 
 Thư mục bài: `D:/xampp/htdocs/TrinhQuangThuan_2124110106_LTW1/Lab3/`  
 Mở qua XAMPP: `http://localhost/TrinhQuangThuan_2124110106_LTW1/Lab3/`
@@ -10,6 +10,7 @@ Mở qua XAMPP: `http://localhost/TrinhQuangThuan_2124110106_LTW1/Lab3/`
 - `test_include.php`: thử include, require, include_once, require_once với file có/không có và nạp lặp.
 - `index2.php`: bảng 10 đối tượng sinh viên, tính tuổi, tổng điểm, trung bình, xếp loại và học bổng.
 - `form-get.php`: biểu mẫu GET, hiển thị thông tin nhận được.
+- `form-post.php`: biểu mẫu POST kèm kiểm tra dữ liệu phía máy chủ.
 - `includes/`: header/footer và file nội dung mẫu; `functions/common.php`: hàm dùng chung; `classes/Student.php`: lớp sinh viên; `assets/style.css`: giao diện; `assets/images/`: chỗ đặt ảnh nếu cần.
 
 ## Phần A — cấu trúc trang và include/require
@@ -47,6 +48,19 @@ Kết quả quan sát ở `test_include.php`:
 
 ## Phần D — biểu mẫu GET
 
-Biểu mẫu có họ tên, tuổi, email, giới tính, lớp học, nút gửi và nhập lại. Khi gửi, trình duyệt đưa các trường lên query string của URL; PHP nhận chúng trong `$_GET`. Trang ánh xạ mã giới tính/lớp sang nhãn thân thiện và escape dữ liệu trước khi hiển thị. GET phù hợp với dữ liệu tìm kiếm/tra cứu có thể đưa vào URL; nội dung biểu mẫu có thể thấy trong URL và không nên dùng cho dữ liệu nhạy cảm.
+Biểu mẫu có họ tên, tuổi, email, giới tính, lớp học, nút gửi và nhập lại. Kết quả dùng Bootstrap Card và Table. Khi gửi, trình duyệt đưa các trường lên query string của URL; PHP nhận chúng trong `$_GET`. Trang ánh xạ mã giới tính/lớp sang nhãn thân thiện và escape dữ liệu trước khi hiển thị.
 
-Phạm vi bài đã dừng ở D; các phần POST và kiểm tra dữ liệu phía máy chủ ở phần sau chưa được làm.
+## Phần E — biểu mẫu POST
+
+`form-post.php` dùng cùng bộ trường với GET nhưng đặt `method="post"`, `action="form-post.php"` và nhận dữ liệu từ `$_POST`. Kết quả hợp lệ được trình bày trong Bootstrap Card và Table.
+
+- **GET và POST:** GET truyền dữ liệu trong URL dưới dạng query string; POST truyền dữ liệu trong phần thân (Request Body) của yêu cầu HTTP.
+- **Vị trí dữ liệu:** dữ liệu GET hiện trên thanh địa chỉ; dữ liệu POST nằm trong Request Body, có thể xem trong Developer Tools → Network → Payload.
+- **Nên dùng GET:** tìm kiếm, lọc, tra cứu khi muốn URL có thể đánh dấu hoặc chia sẻ.
+- **Nên dùng POST:** gửi biểu mẫu làm thay đổi dữ liệu hoặc có nhiều trường. POST không tự mã hóa dữ liệu, nên vẫn cần HTTPS cho dữ liệu nhạy cảm.
+
+## Phần F — kiểm tra dữ liệu (Validation)
+
+`form-post.php` kiểm tra phía máy chủ sau khi nhận POST: họ tên không rỗng và tối thiểu 5 ký tự; tuổi là số nguyên 18–60; email đúng định dạng; giới tính và lớp thuộc danh sách giá trị cho phép. Nếu có lỗi, trang liệt kê tất cả bằng Bootstrap Alert và giữ lại dữ liệu đã nhập; nếu hợp lệ, trang hiển thị thông tin sinh viên trong Card và Table. Các giá trị được escape bằng `htmlspecialchars` trước khi đưa ra HTML.
+
+Kiểm tra thủ công: gửi dữ liệu hợp lệ, sau đó bỏ thuộc tính `required` bằng Developer Tools và gửi tên quá ngắn, tuổi ngoài khoảng, email sai định dạng, hoặc bỏ lựa chọn giới tính/lớp; các thông báo lỗi phía máy chủ cần hiện cùng lúc.

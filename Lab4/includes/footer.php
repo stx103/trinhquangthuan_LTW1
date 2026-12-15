@@ -1,0 +1,1 @@
+</main><footer class="lab4-footer mt-5"><div class="container lab4-shell py-3 d-flex flex-column flex-md-row justify-content-between"><span>Thực hành kết nối và truy vấn CSDL trong PHP</span><span>Trịnh Quang Thuận · 2124110106</span></div></footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

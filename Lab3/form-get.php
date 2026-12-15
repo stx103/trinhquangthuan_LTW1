@@ -6,12 +6,12 @@ $value = static function (string $key): string {
     $raw = $_GET[$key] ?? '';
     return is_string($raw) ? $raw : '';
 };
-$genders = ['male'=>'Nam','female'=>'Nữ','other'=>'Khác'];
+$genders = ['1'=>'Nam','2'=>'Nữ','3'=>'Khác'];
 $classes = ['LTW1'=>'Lập trình Web 1','CSDL'=>'Cơ sở dữ liệu','CTDL'=>'Cấu trúc dữ liệu'];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="intro-panel mb-4"><h1 class="page-title">Biểu mẫu GET</h1><p class="mb-0">Nhập thông tin và gửi biểu mẫu để xem dữ liệu nhận được từ URL.</p></section>
-<form class="content-card mb-4" method="get" action="form-get.php">
+<form class="content-card mb-4 shadow-sm p-3 mx-auto" style="max-width: 500px" method="get" action="form-get.php">
     <div class="mb-3"><label class="form-label" for="fullname">Họ và tên <span class="required-mark">*</span></label><input class="form-control" id="fullname" name="fullname" type="text" required value="<?= lab3Escape($value('fullname')) ?>"></div>
     <div class="mb-3"><label class="form-label" for="age">Tuổi <span class="required-mark">*</span></label><input class="form-control" id="age" name="age" type="number" min="1" max="120" required value="<?= lab3Escape($value('age')) ?>"></div>
     <div class="mb-3"><label class="form-label" for="email">Email <span class="required-mark">*</span></label><input class="form-control" id="email" name="email" type="email" required value="<?= lab3Escape($value('email')) ?>"></div>
@@ -20,5 +20,5 @@ require __DIR__ . '/includes/header.php';
     <button class="btn btn-primary" type="submit">Gửi thông tin</button> <button class="btn btn-outline-secondary" type="reset">Nhập lại</button>
 </form>
 <?php if ($submitted): $gender = $genders[$value('gender')] ?? 'Chưa chọn'; $class = $classes[$value('mclass')] ?? 'Chưa chọn'; ?>
-<section class="content-card result-card"><h2 class="h4 page-title">Thông tin đã gửi</h2><div class="table-responsive"><table class="table mb-0"><tbody><tr><th>Họ và tên</th><td><?= lab3Escape($value('fullname')) ?></td></tr><tr><th>Tuổi</th><td><?= lab3Escape($value('age')) ?></td></tr><tr><th>Email</th><td><?= lab3Escape($value('email')) ?></td></tr><tr><th>Giới tính</th><td><?= lab3Escape($gender) ?></td></tr><tr><th>Lớp</th><td><?= lab3Escape($class) ?></td></tr></tbody></table></div></section>
+<section class="card mt-4"><div class="card-header bg-dark text-white">Thông tin đã nhập</div><div class="card-body"><div class="table-responsive"><table class="table table-bordered mb-0"><tbody><tr><th>Họ và tên</th><td><?= lab3Escape($value('fullname')) ?></td></tr><tr><th>Tuổi</th><td><?= lab3Escape($value('age')) ?></td></tr><tr><th>Email</th><td><?= lab3Escape($value('email')) ?></td></tr><tr><th>Giới tính</th><td><?= lab3Escape($gender) ?></td></tr><tr><th>Lớp</th><td><?= lab3Escape($class) ?></td></tr></tbody></table></div></div></section>
 <?php endif; require __DIR__ . '/includes/footer.php'; ?>

@@ -1,3 +1,4 @@
-<?php
-header('Location: Lab1/test1.php');
-exit;
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LTW1 PHP &amp; MySQL</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><style>body{background:#f6f7f9}.lab{height:100%;border:0;box-shadow:0 .2rem .8rem #00000012}.top{background:#212529;color:white}</style></head><body><header class="top py-4"><div class="container"><h1 class="h3 mb-1">Lập trình Web 1 · PHP &amp; MySQL</h1><p class="mb-0">Bài thực hành của Trịnh Quang Thuận · 2124110106</p></div></header><main class="container py-4"><div class="row g-3">
+<?php foreach ([['Lab 1','PHP cơ bản','Lab1/test1.php'],['Lab 2','HTML, PHP và CSS','Lab2/test1.php'],['Lab 3','PHP, include, hàm, OOP, GET/POST và validation','Lab3/index.php'],['Lab 4','MySQLi, SQL và CRUD sinh viên','Lab4/student_index.php'],['Lab 5','PDO, MySQL, SQLite và CRUD','TestPDO/test-pdo4.php']] as [$title,$description,$href]): ?><div class="col-md-6 col-lg-4"><a href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>" class="text-decoration-none text-dark"><section class="card lab"><div class="card-body"><h2 class="h5"><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></h2><p class="mb-0 text-secondary"><?= htmlspecialchars($description, ENT_QUOTES, 'UTF-8') ?></p></div><div class="card-footer bg-white text-primary">Mở bài →</div></section></a></div><?php endforeach; ?>
+</div></main></body></html>
